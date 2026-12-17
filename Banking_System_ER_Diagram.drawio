@@ -1,0 +1,60 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T08:00:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="banking-er" name="Banking System ER Diagram">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="BANKING SYSTEM — ENTITY RELATIONSHIP DIAGRAM" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#17365D;" vertex="1" parent="1">
+          <mxGeometry x="245" y="25" width="680" height="40" as="geometry"/>
+        </mxCell>
+        <!-- Entities -->
+        <mxCell id="branch" value="BRANCH&#xa;────────────&#xa;PK Branch_ID&#xa;Branch_Name&#xa;City" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="130" width="190" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="customer" value="CUSTOMER&#xa;────────────&#xa;PK Customer_ID&#xa;Name&#xa;Address&#xa;Phone" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="440" width="190" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="account" value="ACCOUNT&#xa;────────────&#xa;PK Account_No&#xa;Type&#xa;Balance&#xa;FK Branch_ID" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="490" y="130" width="190" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="depositor" value="DEPOSITOR&#xa;────────────&#xa;PK/FK Customer_ID&#xa;PK/FK Account_No" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="490" y="440" width="190" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="loan" value="LOAN&#xa;────────────&#xa;PK Loan_ID&#xa;Amount&#xa;Loan_Type&#xa;FK Branch_ID" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="900" y="130" width="190" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="borrower" value="BORROWER&#xa;────────────&#xa;PK/FK Customer_ID&#xa;PK/FK Loan_ID" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="900" y="440" width="190" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="transaction" value="TRANSACTION&#xa;────────────&#xa;PK Transaction_ID&#xa;Date&#xa;Amount&#xa;Type&#xa;FK Account_No" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=14;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="490" y="665" width="190" height="145" as="geometry"/>
+        </mxCell>
+        <!-- Relationships -->
+        <mxCell id="e1" value="1 : N&#xa;maintains" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="branch" target="account">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="1 : N&#xa;issues" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="branch" target="loan">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="customer" target="depositor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="account" target="depositor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="customer" target="borrower">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="loan" target="borrower">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="1 : N&#xa;records" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=ERmany;startArrow=ERone;startFill=0;endFill=0;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="account" target="transaction">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="PK = Primary Key&#xa;FK = Foreign Key&#xa;DEPOSITOR and BORROWER resolve many-to-many relationships." style="shape=note;whiteSpace=wrap;html=1;size=15;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="760" y="665" width="330" height="105" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
